@@ -74,6 +74,14 @@ $(LIBAPP): $(APP_OBJ)
 $(BUILD)/test_%: tests/c/test_%.c $(LIBAPP) $(LIBCORE) $(FFI_LIB) tests/c/mrajg_test.h
 	$(CC) $(CFLAGS) $(ASM_DEFS) -Itests/c $< $(LIBAPP) $(LIBCORE) $(FFI_LIB) -lpthread -ldl -lm -o $@
 
+$(BUILD)/mrajg_sim: sim/mrajg_sim.c $(LIBAPP) $(LIBCORE) $(FFI_LIB)
+	$(CC) $(CFLAGS) $(ASM_DEFS) $< $(LIBAPP) $(LIBCORE) $(FFI_LIB) -lpthread -ldl -lm -o $@
+
+sim: $(BUILD)/mrajg_sim
+
+test-sim: $(BUILD)/mrajg_sim $(DB_SAMPLE)
+	sh tests/sim_smoke.sh
+
 test-c: $(TESTS) $(DB_SAMPLE)
 	@set -e; for t in $(TESTS); do echo "== $$t"; MRAJG_SAMPLE_DB=$(DB_SAMPLE) $$t; done
 
@@ -91,7 +99,7 @@ test-rust:
 test-lean:
 	scripts/check_lean.sh
 
-test: test-c test-rust test-lean
+test: test-c test-sim test-rust test-lean
 
 clean:
 	rm -rf $(BUILD) target lean/.lake
