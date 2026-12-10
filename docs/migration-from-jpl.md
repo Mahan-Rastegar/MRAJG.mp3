@@ -1,11 +1,5 @@
 # Migrating from JPL.mp3
 
-## Naming
-
-All `JPL`/`JPLabsystems` product naming was replaced by **MRAJG** (`MRAJG.mp3`, prefix `mrajg_`/`MRAJG_`, crates `mrajg-*`, tool `mrajg-lib`, library file `*.mrdb`).
-The `mezzopiano.sh` helper became `mrajg-lib` (the name "mezzopiano" is gone). The upstream authorship is credited in `NOTICE.md`.
-Hardware files in the upstream repo still carry the old names; they are not part of this repository.
-
 ## Code map
 
 | Original | Now |

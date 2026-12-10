@@ -1,7 +1,7 @@
 # Notice and attribution
 
 MRAJG.mp3 is a ground-up rewrite of the firmware of **JPL.mp3**
-(<https://github.com/jpetkauskas/JPL.mp3>) by Justinas Petkauskas, an
+(<https://github.com/jpetkauskas/JPL.mp3>), an
 ESP32-S3 classical-music player. The product, hardware design, pin map and
 user-interface concept originate in that project.
 

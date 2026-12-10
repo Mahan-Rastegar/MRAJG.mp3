@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 — rewrite as MRAJG.mp3
+## 0.2.0 — rewrite MRAJG.mp3
 * New architecture: pure C core + app glue + Rust MRDB library + ESP32 HAL; see `docs/architecture.md`.
 * New database (MRDB) replacing SQLite; `mrajg-lib` replaces `mezzopiano.sh`.
 * x86-64 ASM kernels with exhaustive differential tests.

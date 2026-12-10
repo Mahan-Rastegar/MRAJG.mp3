@@ -4,22 +4,23 @@ MRAJG.mp3 is split by **what must be trusted** rather than by feature. The part 
 player does is small, pure and formally modelled; everything touching hardware is thin and replaceable.
 
 ```
-                     ┌────────────────────────────── firmware/ (C++, Arduino) ───────────────────────────┐
- buttons, encoder ─► │ ISR: debounce ─► mrajg_app_post()                                                  │
-                     │                                                                                     │
-                     │ loop(): mrajg_app_poll() ─┐                    HAL: display.cpp, Audio, SD_MMC, deep sleep │
+                     ┌────────────────────────────── firmware/ (C++, Arduino) ──────────────────────────┐
+ buttons, encoder ─► │ ISR: debounce ─► mrajg_app_post()                                                │
+                     │                                                                                  │
+                     │ loop(): mrajg_app_poll() ─┐           HAL: display.cpp, Audio, SD_MMC, deep sleep│
                      └───────────────────────────┼─────────────────────────────▲────────────────────────┘
                                                  ▼                              │ callbacks (mrajg_hal_t)
                      ┌──────────────── app/ (C): mrajg_app_dispatch ────────────┴─────────┐
                      │  1. fx = mrajg_nav_step(state, event)        ◄── core/ (C, pure)   │
-                     │  2. execute fx: LOAD_LIST → db, PLAY → db path → hal.play, ...      │
-                     │  3. deliver LIST_LOADED(len) synchronously                          │
+                     │  2. execute fx: LOAD_LIST → db, PLAY → db path → hal.play, ...     │
+                     │  3. deliver LIST_LOADED(len) synchronously                         │
                      └──────────────────────────────┬─────────────────────────────────────┘
                                                     │ C ABI (ffi/include/mrajg_store.h)
                      ┌──────────────────────────────▼─────────────────────────────────────┐
                      │ ffi/ (Rust, the only `unsafe`)  →  store/ (Rust, no_std, no heap)  │
-                     │                MRDB file on the SD card, read through ReadAt        │
-                     └─────────────────────────────────────────────────────────────────────┘
+                     │                MRDB file on the SD card, read through ReadAt       │
+                     └────────────────────────────────────────────────────────────────────┘
+
  asm/x86_64: ASM twins of four arithmetic kernels used by core/ (host builds); lean/: models + proofs of core/
  tools/mrajg-lib: host CLI that builds/inspects/verifies MRDB files          sim/: the same stack with a text HAL
 ```
