@@ -8,7 +8,7 @@ ARCH    := $(shell uname -m)
 CSTD    := -std=c11 -pedantic
 WARN    := -Wall -Wextra -Werror -Wconversion -Wshadow -Wstrict-prototypes -Wmissing-prototypes
 CFLAGS  ?= -O2 -g
-override CFLAGS += $(CSTD) $(WARN) -Icore/include -Istore/include
+override CFLAGS += $(CSTD) $(WARN) -Icore/include -Iffi/include -Iapp/include
 
 CORE_SRC := $(wildcard core/src/*.c)
 
@@ -28,6 +28,10 @@ endif
 
 CORE_OBJ := $(patsubst core/src/%.c,$(BUILD)/core_%.o,$(CORE_SRC))
 LIBCORE  := $(BUILD)/libmrajg_core.a
+APP_OBJ  := $(BUILD)/app.o
+LIBAPP   := $(BUILD)/libmrajg_app.a
+FFI_LIB  := target/release/libmrajg_ffi.a
+DB_SAMPLE := $(BUILD)/sample.mrdb
 TESTS    := $(patsubst tests/c/test_%.c,$(BUILD)/test_%,$(wildcard tests/c/test_*.c))
 
 .PHONY: all help test test-c test-san test-rust test-lean lint clean sim dist
@@ -55,11 +59,23 @@ $(BUILD)/core_%.o: core/src/%.c | $(BUILD)
 $(LIBCORE): $(CORE_OBJ) $(ASM_OBJ)
 	ar rcs $@ $^
 
-$(BUILD)/test_%: tests/c/test_%.c $(LIBCORE) tests/c/mrajg_test.h
-	$(CC) $(CFLAGS) $(ASM_DEFS) -Itests/c $< $(LIBCORE) -lpthread -o $@
+$(FFI_LIB): $(wildcard store/src/*.rs ffi/src/*.rs) store/Cargo.toml ffi/Cargo.toml
+	$(CARGO) build -p mrajg-ffi --release --no-default-features --features panic-handler
 
-test-c: $(TESTS)
-	@set -e; for t in $(TESTS); do echo "== $$t"; $$t; done
+$(DB_SAMPLE): examples/library.csv $(wildcard store/src/*.rs tools/mrajg-lib/src/*.rs) | $(BUILD)
+	$(CARGO) run -q -p mrajg-lib -- build $< $@
+
+$(BUILD)/app.o: app/src/app.c | $(BUILD)
+	$(CC) $(CFLAGS) $(ASM_DEFS) -c $< -o $@
+
+$(LIBAPP): $(APP_OBJ)
+	ar rcs $@ $^
+
+$(BUILD)/test_%: tests/c/test_%.c $(LIBAPP) $(LIBCORE) $(FFI_LIB) tests/c/mrajg_test.h
+	$(CC) $(CFLAGS) $(ASM_DEFS) -Itests/c $< $(LIBAPP) $(LIBCORE) $(FFI_LIB) -lpthread -ldl -lm -o $@
+
+test-c: $(TESTS) $(DB_SAMPLE)
+	@set -e; for t in $(TESTS); do echo "== $$t"; MRAJG_SAMPLE_DB=$(DB_SAMPLE) $$t; done
 
 test-san:
 	$(MAKE) clean-c
@@ -67,7 +83,7 @@ test-san:
 	$(MAKE) clean-c
 
 clean-c:
-	rm -f $(BUILD)/*.o $(BUILD)/*.a $(BUILD)/test_*
+	rm -f $(BUILD)/*.o $(BUILD)/libmrajg_*.a $(BUILD)/test_*
 
 test-rust:
 	$(CARGO) test --workspace
