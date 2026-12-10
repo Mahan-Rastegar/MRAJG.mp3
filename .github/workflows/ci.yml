@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y nasm
+      - uses: dtolnay/rust-toolchain@stable
+        with: { components: clippy }
+      - run: make test-c test-sim test-rust
+      - run: make test-san
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with: { lake-package-directory: lean }
+      - run: sudo apt-get update && sudo apt-get install -y nasm && make test-lean
