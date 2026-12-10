@@ -1,0 +1,25 @@
+[package]
+name = "mrajg-ffi"
+description = "C ABI for mrajg-store (static library for the firmware and the simulator)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "mrajg_ffi"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+mrajg-store = { path = "../store", default-features = false }
+
+[features]
+panic-handler = []
+
+[dev-dependencies]
+mrajg-store = { path = "../store" }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
