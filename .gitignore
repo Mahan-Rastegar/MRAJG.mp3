@@ -8,3 +8,4 @@ lake-manifest.json
 .pio/
 .vscode/
 *.swp
+.py/
