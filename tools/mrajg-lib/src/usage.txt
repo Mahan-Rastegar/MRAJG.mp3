@@ -1,0 +1,7 @@
+usage:
+  mrajg-lib build  <library.csv> <out.mrdb>
+  mrajg-lib info   <db.mrdb>
+  mrajg-lib ls     <db.mrdb> [--composer N | --era N]
+  mrajg-lib verify <db.mrdb>
+  mrajg-lib export <db.mrdb>
+CSV header: filepath,title,composer,era,performer,instrumentation,length   (legacy `piecename` = title)

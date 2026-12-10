@@ -1,0 +1,13 @@
+filepath,title,composer,era,performer,instrumentation,length
+/library/bach/goldberg_aria.mp3,Goldberg Variations: Aria,"Bach, Johann Sebastian",Baroque,Example Pianist,Piano,310
+/library/bach/cello_suite_1.mp3,"Cello Suite No. 1 in G major, BWV 1007","Bach, Johann Sebastian",Baroque,Example Cellist,Cello,1080
+/library/bach/toccata_fugue.mp3,"Toccata and Fugue in D minor, BWV 565","Bach, Johann Sebastian",Baroque,Example Organist,Organ,570
+/library/vivaldi/spring.mp3,"The Four Seasons: Spring, RV 269","Vivaldi, Antonio",Baroque,Example Ensemble,Violin and strings,630
+/library/mozart/sonata_11.mp3,"Piano Sonata No. 11 in A major, K. 331","Mozart, Wolfgang Amadeus",Classical,Example Pianist,Piano,1260
+/library/mozart/requiem_lacrimosa.mp3,"Requiem in D minor, K. 626: Lacrimosa","Mozart, Wolfgang Amadeus",Classical,Example Choir,Choir and orchestra,200
+/library/beethoven/moonlight.mp3,"Piano Sonata No. 14 ""Moonlight"", Op. 27 No. 2","Beethoven, Ludwig van",Classical,Example Pianist,Piano,1020
+/library/beethoven/symphony_5.mp3,"Symphony No. 5 in C minor, Op. 67","Beethoven, Ludwig van",Classical,Example Orchestra,Orchestra,1980
+/library/chopin/nocturne_9_2.mp3,"Nocturne in E-flat major, Op. 9 No. 2","Chopin, Frédéric",Romantic,Example Pianist,Piano,270
+/library/dvorak/new_world_largo.mp3,"Symphony No. 9 ""From the New World"": Largo","Dvořák, Antonín",Romantic,Example Orchestra,Orchestra,720
+/library/debussy/clair_de_lune.mp3,Clair de lune,"Debussy, Claude",Impressionist,Example Pianist,Piano,300
+/library/satie/gymnopedie_1.mp3,Gymnopédie No. 1,"Satie, Erik",Modern,Example Pianist,Piano,190
