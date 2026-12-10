@@ -86,6 +86,10 @@ int mrajg_nav_invariant(const mrajg_nav_t *s)
     if (s->q_origin != MRAJG_SCR_PIECES && s->q_origin != MRAJG_SCR_FILTERED) {
         return 0;
     }
+    if (s->q_origin == MRAJG_SCR_FILTERED && s->q_kind != MRAJG_LIST_COMPOSER_PIECES &&
+        s->q_kind != MRAJG_LIST_ERA_PIECES) {
+        return 0;
+    }
     return 1;
 }
 

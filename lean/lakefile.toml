@@ -1,0 +1,10 @@
+name = "MRAJG"
+defaultTargets = ["MRAJG"]
+
+[[lean_lib]]
+name = "MRAJG"
+
+
+[[lean_exe]]
+name = "trace"
+root = "Trace"
