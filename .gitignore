@@ -1,0 +1,10 @@
+/build/
+/target/
+*.o
+*.a
+*.mrdb
+.lake/
+lake-manifest.json
+.pio/
+.vscode/
+*.swp
