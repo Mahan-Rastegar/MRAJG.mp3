@@ -1,0 +1,19 @@
+[workspace]
+resolver = "2"
+members = ["store", "ffi", "tools/mrajg-lib"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.75"
+license = "LicenseRef-Proprietary-Pending"
+repository = "https://example.invalid/MRAJG.mp3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+panic = "abort"

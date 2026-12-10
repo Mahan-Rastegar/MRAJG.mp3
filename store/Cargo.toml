@@ -1,0 +1,21 @@
+[package]
+name = "mrajg-store"
+description = "MRDB: read-optimised, CRC-protected music library format for MRAJG.mp3 (no_std reader, std builder)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["std"]
+std = []
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+indexing_slicing = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
